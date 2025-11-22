@@ -1926,6 +1926,9 @@
   color: #000000;
   background: transparent;
   border: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 ._feed_reaction:hover {
   background: #e4f1fd;
@@ -5655,14 +5658,9 @@
   box-shadow: 0px 10px 20px rgb(0 0 0 / 8%);
   border-radius: 6px;
   padding: 16px;
-  -webkit-transform: translateY(40px);
-  -ms-transform: translateY(40px);
-  transform: translateY(40px);
   z-index: 1;
   -webkit-transition: 0.2s all ease;
   -o-transition: 0.2s all ease;
-  opacity: 0;
-  visibility: hidden;
   transition: 0.2s all ease;
 }
 ._feed_timeline_dropdown_item {
@@ -5676,6 +5674,9 @@
   -webkit-transition: 0.2s all ease;
   -o-transition: 0.2s all ease;
   transition: 0.2s all ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 ._feed_timeline_dropdown_link:hover {
   color: var(--color5);

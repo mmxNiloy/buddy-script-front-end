@@ -1,0 +1,37 @@
+import { TPostDto } from "@/app/(server)/dtos/post.dto";
+import React from "react";
+import TimeAgo from "timeago-react";
+import PostHeaderMenu from "./post-header-menu";
+
+type Props = {
+  post: TPostDto;
+};
+
+export default function PostHeader({ post }: Props) {
+  return (
+    <div className="_feed_inner_timeline_post_top">
+      <div className="_feed_inner_timeline_post_box">
+        <div className="_feed_inner_timeline_post_box_image">
+          <img
+            src={post.metadata.user.avatarUrl ?? "assets/images/post_img.png"}
+            alt=""
+            className="_post_img"
+          />
+        </div>
+        <div className="_feed_inner_timeline_post_box_txt">
+          <h4 className="_feed_inner_timeline_post_box_title">
+            {post.metadata.user.displayName}
+          </h4>
+          <p className="_feed_inner_timeline_post_box_para">
+            <TimeAgo datetime={post.createdAt} live={false} />
+            {" . "}
+            <a href="#0" className="capitalize">
+              {post.privacy}
+            </a>
+          </p>
+        </div>
+      </div>
+      <PostHeaderMenu />
+    </div>
+  );
+}

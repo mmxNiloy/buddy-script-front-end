@@ -32,8 +32,12 @@ export class ActionResponseFactory<T = unknown> {
     };
   }
 
-  static ok<T = unknown>({ data, message }: { data?: T; message: string }) {
-    return new ActionResponseFactory(true, message, data).build();
+  static ok<T = unknown>({ data, message }: { data?: T; message?: string }) {
+    return new ActionResponseFactory(
+      true,
+      message ?? "Request was successful",
+      data
+    ).build();
   }
 
   static error(message: string) {
