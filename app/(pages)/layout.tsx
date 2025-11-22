@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { SiteConfig } from "@/utils/site-config";
+import "./globals.css";
 import "@/styles/bootstrap.min.css";
 import "@/styles/common.css";
 import "@/styles/main.css";
 import "@/styles/responsive.css";
-import "./globals.css";
 import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
 
