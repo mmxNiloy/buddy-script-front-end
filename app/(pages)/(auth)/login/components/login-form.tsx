@@ -1,7 +1,7 @@
 "use client";
 
 import { login } from "@/app/(server)/actions/auth.actions";
-import { LoginDto, TLoginDto } from "@/app/(server)/dtos/auth.dto";
+import { LoginDto, TLoginDto } from "@/app/(server)/lib/dtos/auth.dto";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";

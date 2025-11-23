@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactionList, TReactionType } from "@/app/(server)/dtos/post.dto";
+import { ReactionList, TReactionType } from "@/app/(server)/lib/dtos/post.dto";
 import { ThumbsUp } from "lucide-react";
 import React, { useState } from "react";
 import ReactionIcon from "./reaction-icon";
@@ -11,16 +11,29 @@ import {
 } from "@/components/ui/hover-card";
 import { Button } from "@/components/ui/button";
 import { useReactionMutation } from "./hooks/use-reaction-mutation";
+import { useQuery } from "@tanstack/react-query";
+import { getMyReactionOfAPost } from "@/app/(server)/actions/reaction.actions";
+import { cn } from "@/lib/utils";
 
 type Props = {
   reactionType?: TReactionType | null;
   postId: string;
 };
 
-export default function ReactionButton({ postId, reactionType }: Props) {
+export default function ReactionButton({ postId }: Props) {
   const [open, setOpen] = useState(false);
 
-  const { mutate } = useReactionMutation();
+  const { mutate } = useReactionMutation(postId);
+  const {
+    data: myReaction,
+    isLoading,
+    isFetching,
+    isError,
+    isSuccess,
+  } = useQuery({
+    queryKey: ["myReaction", postId],
+    queryFn: async () => getMyReactionOfAPost(postId),
+  });
 
   const handleReactionChange = (reaction: TReactionType) => {
     setOpen(false);
@@ -33,15 +46,23 @@ export default function ReactionButton({ postId, reactionType }: Props) {
   return (
     <HoverCard open={open} onOpenChange={setOpen}>
       <HoverCardTrigger asChild>
-        <button className="_feed_inner_timeline_reaction_emoji _feed_reaction _feed_reaction_active">
+        <button
+          className={cn(
+            "_feed_inner_timeline_reaction_emoji _feed_reaction",
+            isSuccess && myReaction && "_feed_reaction_active"
+          )}
+          onClick={() => handleReactionChange("LIKE")}
+        >
           <span className="_feed_inner_timeline_reaction_link">
             {/* Default Icon for no reaction */}
-            {!reactionType && <ThumbsUp width={20} height={20} />}
+            {(isError || !isSuccess || !myReaction) && (
+              <ThumbsUp width={20} height={20} />
+            )}
 
-            {reactionType && <ReactionIcon reactionType={reactionType} />}
+            {myReaction && <ReactionIcon reactionType={myReaction.type} />}
 
             <span className="capitalize">
-              {reactionType ? reactionType : "Like"}
+              {myReaction ? myReaction.type.toLowerCase() : "Like"}
             </span>
           </span>
         </button>
@@ -52,13 +73,19 @@ export default function ReactionButton({ postId, reactionType }: Props) {
           <div className="rounded-md overflow-clip" key={reaction}>
             <Button
               onClick={() => handleReactionChange(reaction)}
-              variant={reactionType === reaction ? "default" : "ghost"}
+              variant={
+                myReaction?.type.toLowerCase() === reaction.toLowerCase()
+                  ? "default"
+                  : "ghost"
+              }
               className="flex-col h-fit"
             >
               <span className="size-8">
                 <ReactionIcon reactionType={reaction} />
               </span>
-              <span className="capitalize text-xs">{reaction}</span>
+              <span className="capitalize text-xs">
+                {reaction.toLowerCase()}
+              </span>
             </Button>
           </div>
         ))}

@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   RegistrationDto,
   TRegistrationDto,
-} from "@/app/(server)/dtos/auth.dto";
+} from "@/app/(server)/lib/dtos/auth.dto";
 import { register } from "@/app/(server)/actions/auth.actions";
 import { toast } from "sonner";
 import {

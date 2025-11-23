@@ -9,9 +9,9 @@ export function usePosts() {
     queryFn: async ({ pageParam = 0 }) => getPosts(pageParam), // 0-based, because Spring Pageable is 0-based
     initialPageParam: 0,
     getNextPageParam: (lastPage) => {
-      const nextPage = lastPage.page + 1;
+      const nextPage = lastPage.pageable.pageNumber + 1;
 
-      return nextPage < lastPage.totalPages ? nextPage : undefined;
+      return lastPage.last ? undefined : nextPage;
     },
   });
 }

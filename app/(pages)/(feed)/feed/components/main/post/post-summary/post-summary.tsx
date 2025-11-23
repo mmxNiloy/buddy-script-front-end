@@ -1,6 +1,6 @@
 "use client";
 
-import { TPostDto } from "@/app/(server)/dtos/post.dto";
+import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React, { useMemo } from "react";
 
 type Props = {
@@ -29,7 +29,7 @@ export default function PostSummary({ post }: Props) {
         {post.metadata.reactions.recentReactions.map((reaction, idx) => (
           <img
             key={reaction.id}
-            src={reaction.user.avatarUrl ?? "/assets/images/avatar.png"}
+            src={reaction.author.avatarUrl ?? "/assets/images/avatar.png"}
             alt="Image"
             className={idx === 0 ? "_react_img1" : "_react_img"}
           />

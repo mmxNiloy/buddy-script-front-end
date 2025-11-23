@@ -1,4 +1,4 @@
-import { TReactionType } from "@/app/(server)/dtos/post.dto";
+import { TReactionType } from "@/app/(server)/lib/dtos/post.dto";
 import Image from "next/image";
 import React from "react";
 

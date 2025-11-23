@@ -1,18 +1,10 @@
 "use client";
 
-import { reactToPost } from "@/app/(server)/actions/post.actions";
-import {
-  TPostActionResponse,
-  TPostDto,
-  TReactionType,
-} from "@/app/(server)/dtos/post.dto";
-import {
-  InfiniteData,
-  useMutation,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { reactToPost } from "@/app/(server)/actions/reaction.actions";
+import { TReactionDto, TReactionType } from "@/app/(server)/lib/dtos/post.dto";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-export function useReactionMutation() {
+export function useReactionMutation(postId: string) {
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: ({
@@ -23,60 +15,38 @@ export function useReactionMutation() {
       reactionType: TReactionType;
     }) => reactToPost(postId, reactionType),
     onMutate: async ({ postId, reactionType }) => {
-      await queryClient.cancelQueries({ queryKey: ["posts"] });
+      await queryClient.cancelQueries({ queryKey: ["myReaction", postId] });
 
-      const previousPosts = queryClient.getQueryData(["posts"]);
+      const previousReaction = queryClient.getQueryData(["myReaction", postId]);
 
       queryClient.setQueryData(
-        ["posts"],
-        (oldData: InfiniteData<TPostActionResponse> | undefined | null) => {
+        ["myReaction", postId],
+        (oldData: TReactionDto | null | undefined) => {
           if (!oldData) return oldData;
-
           return {
             ...oldData,
-            pages: oldData.pages.map((page) => ({
-              ...page,
-              posts: page.posts.map((post) => {
-                if (post.id !== postId) return post;
-                return {
-                  ...post,
-                  metadata: {
-                    ...post.metadata,
-                    reactions: {
-                      ...post.metadata.reactions,
-                      myReaction:
-                        reactionType === post.metadata.reactions.myReaction
-                          ? null
-                          : reactionType,
-                      total:
-                        post.metadata.reactions.total +
-                        // Check if the user has already reacted
-                        // If so, check if the reaction type is the same
-                        // If so, remove the reaction
-                        // If not, add the reaction
-                        (post.metadata.reactions.myReaction !== null &&
-                        post.metadata.reactions.myReaction === reactionType
-                          ? -1
-                          : 1),
-                    },
-                  },
-                };
-              }),
-            })),
+            type: reactionType,
           };
         }
       );
 
-      return { previousPosts };
+      return { previousReaction };
     },
     onError: (err, _, context) => {
-      if (context?.previousPosts) {
-        queryClient.setQueryData(["posts"], context.previousPosts);
+      if (context?.previousReaction) {
+        queryClient.setQueryData(
+          ["myReaction", postId],
+          context.previousReaction
+        );
       }
     },
     onSettled: () => {
       queryClient.invalidateQueries({
         queryKey: ["posts"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["myReaction", postId],
       });
     },
   });

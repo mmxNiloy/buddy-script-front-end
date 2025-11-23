@@ -25,7 +25,7 @@ export default function PostFeed() {
     <>
       {data.pages.map((group, i) => (
         <React.Fragment key={i}>
-          {group.posts.map((post, idx) => (
+          {group.content.map((post, idx) => (
             <PostContainer key={`${post.id}-${idx}`} post={post} />
           ))}
         </React.Fragment>

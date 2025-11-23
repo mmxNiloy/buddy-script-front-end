@@ -1,6 +1,6 @@
 import React from "react";
 import PostCommentSection from "./post-comment-section";
-import { TPostDto } from "@/app/(server)/dtos/post.dto";
+import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import TimeAgo from "timeago-react";
 import { PostHeader } from "./post-header";
 import { PostSummary } from "./post-summary";

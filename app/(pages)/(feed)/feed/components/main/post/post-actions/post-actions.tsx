@@ -1,4 +1,4 @@
-import { TPostDto } from "@/app/(server)/dtos/post.dto";
+import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React from "react";
 import ReactionButton from "./reaction-button";
 

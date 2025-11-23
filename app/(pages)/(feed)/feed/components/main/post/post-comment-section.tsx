@@ -2,7 +2,7 @@
 
 import React from "react";
 import CommentContainer from "./comment-container";
-import { TCommentDto } from "@/app/(server)/dtos/post.dto";
+import { TCommentDto } from "@/app/(server)/lib/dtos/post.dto";
 
 type Props = {
   postId: string;

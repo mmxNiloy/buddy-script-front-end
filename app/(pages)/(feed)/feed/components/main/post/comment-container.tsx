@@ -1,4 +1,4 @@
-import { TCommentDto } from "@/app/(server)/dtos/post.dto";
+import { TCommentDto } from "@/app/(server)/lib/dtos/post.dto";
 import React from "react";
 import TimeAgo from "timeago-react";
 

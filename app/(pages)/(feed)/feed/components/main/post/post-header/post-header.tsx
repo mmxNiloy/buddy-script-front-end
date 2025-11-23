@@ -1,4 +1,4 @@
-import { TPostDto } from "@/app/(server)/dtos/post.dto";
+import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React from "react";
 import TimeAgo from "timeago-react";
 import PostHeaderMenu from "./post-header-menu";
@@ -26,7 +26,7 @@ export default function PostHeader({ post }: Props) {
             <TimeAgo datetime={post.createdAt} live={false} />
             {" . "}
             <a href="#0" className="capitalize">
-              {post.privacy}
+              {post.privacy.toLowerCase()}
             </a>
           </p>
         </div>

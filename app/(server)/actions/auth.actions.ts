@@ -1,6 +1,6 @@
 "use server";
 
-import { TLoginDto, TRegistrationDto } from "../dtos/auth.dto";
+import { TLoginDto, TRegistrationDto } from "../lib/dtos/auth.dto";
 import { ActionResponseFactory } from "../lib/action-response-factory";
 import { createClient } from "@/utils/supabase/server";
 
