@@ -1,6 +1,12 @@
 "use server";
 
-import { TCommentDto, TPostDto, TReactionDto } from "../dtos/post.dto";
+import {
+  PostPrivacy,
+  TCommentDto,
+  TPostActionResponse,
+  TPostDto,
+  TReactionDto,
+} from "../dtos/post.dto";
 
 export async function getPosts(page?: number, limit?: number) {
   page = page || 1;
@@ -40,12 +46,12 @@ export async function getPosts(page?: number, limit?: number) {
     },
   };
 
-  const mockPosts: TPostDto = {
+  const mockPost: TPostDto = {
     id: "post-1",
     content: "-Healthy Tracking App",
     imageUrl: "/assets/images/timeline_img.png",
     createdAt: new Date().toString(),
-    privacy: "public",
+    privacy: PostPrivacy.PUBLIC,
     metadata: {
       user: {
         id: "user-1",
@@ -68,9 +74,13 @@ export async function getPosts(page?: number, limit?: number) {
   // TODO: Call API and fetch posts
 
   return {
-    posts: Array.from({ length: limit }, () => mockPosts),
+    posts: Array.from({ length: limit }, () => mockPost),
     page,
     totalPages: 3,
     limit,
-  };
+  } satisfies TPostActionResponse;
+}
+
+export async function reactToPost(postId: string, reactionType: string) {
+  // TODO: Call API
 }

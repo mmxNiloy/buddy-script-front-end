@@ -9,7 +9,10 @@ type Props = {
 export default function PostActions({ post }: Props) {
   return (
     <div className="_feed_inner_timeline_reaction">
-      <ReactionButton reactionType={post.metadata.reactions.myReaction} />
+      <ReactionButton
+        postId={post.id}
+        reactionType={post.metadata.reactions.myReaction}
+      />
       <button className="_feed_inner_timeline_reaction_comment _feed_reaction">
         <span className="_feed_inner_timeline_reaction_link">
           <svg

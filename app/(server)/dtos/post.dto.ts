@@ -17,6 +17,7 @@ export type TUserMetadata = {
 };
 
 export type TReactionType = "like" | "love" | "haha";
+export const ReactionList = ["like", "love", "haha"] as const;
 
 export type TReactionDto = {
   id: string;
@@ -58,11 +59,23 @@ export type TPostMetadata = {
   shares: number;
 };
 
+export enum PostPrivacy {
+  PUBLIC = "PUBLIC",
+  PRIVATE = "PRIVATE",
+}
+
 export type TPostDto = {
   id: string;
   content: string;
   imageUrl: string | null | undefined;
   createdAt: string;
-  privacy: "public" | "private";
+  privacy: PostPrivacy;
   metadata: TPostMetadata;
+};
+
+export type TPostActionResponse = {
+  posts: TPostDto[];
+  page: number;
+  totalPages: number;
+  limit: number;
 };

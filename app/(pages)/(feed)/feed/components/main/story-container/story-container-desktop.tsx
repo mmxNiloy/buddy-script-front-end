@@ -1,10 +1,19 @@
+"use client";
+
 import React from "react";
+import StoryCard from "./story-card";
+import { useMockStories } from "./hooks/use-mock-stories";
 
 export default function StoryContainerDesktop() {
+  const stories = useMockStories();
+
   return (
     <div className="_feed_inner_ppl_card _mar_b16">
       <div className="_feed_inner_story_arrow">
-        <button type="button" className="_feed_inner_story_arrow_btn">
+        <button
+          type="button"
+          className="_feed_inner_story_arrow_btn flex justify-center items-center"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width={9}
@@ -19,6 +28,8 @@ export default function StoryContainerDesktop() {
           </svg>
         </button>
       </div>
+
+      {/* Story container main */}
       <div className="row">
         <div className="col-xl-3 col-lg-3 col-md-4 col-sm-4 col">
           <div className="_feed_inner_profile_story _b_radious6 ">
@@ -30,7 +41,7 @@ export default function StoryContainerDesktop() {
               />
               <div className="_feed_inner_story_txt">
                 <div className="_feed_inner_story_btn">
-                  <button className="_feed_inner_story_btn_link">
+                  <button className="_feed_inner_story_btn_link flex items-center justify-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={10}
@@ -51,69 +62,10 @@ export default function StoryContainerDesktop() {
             </div>
           </div>
         </div>
-        <div className="col-xl-3 col-lg-3 col-md-4 col-sm-4 col">
-          <div className="_feed_inner_public_story _b_radious6">
-            <div className="_feed_inner_public_story_image">
-              <img
-                src="assets/images/card_ppl2.png"
-                alt="Image"
-                className="_public_story_img"
-              />
-              <div className="_feed_inner_pulic_story_txt">
-                <p className="_feed_inner_pulic_story_para">Ryan Roslansky</p>
-              </div>
-              <div className="_feed_inner_public_mini">
-                <img
-                  src="assets/images/mini_pic.png"
-                  alt="Image"
-                  className="_public_mini_img"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="col-xl-3 col-lg-3 col-md-4 col-sm-4 _custom_mobile_none">
-          <div className="_feed_inner_public_story _b_radious6">
-            <div className="_feed_inner_public_story_image">
-              <img
-                src="assets/images/card_ppl3.png"
-                alt="Image"
-                className="_public_story_img"
-              />
-              <div className="_feed_inner_pulic_story_txt">
-                <p className="_feed_inner_pulic_story_para">Ryan Roslansky</p>
-              </div>
-              <div className="_feed_inner_public_mini">
-                <img
-                  src="assets/images/mini_pic.png"
-                  alt="Image"
-                  className="_public_mini_img"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="col-xl-3 col-lg-3 col-md-4 col-sm-4 _custom_none">
-          <div className="_feed_inner_public_story _b_radious6">
-            <div className="_feed_inner_public_story_image">
-              <img
-                src="assets/images/card_ppl4.png"
-                alt="Image"
-                className="_public_story_img"
-              />
-              <div className="_feed_inner_pulic_story_txt">
-                <p className="_feed_inner_pulic_story_para">Ryan Roslansky</p>
-              </div>
-              <div className="_feed_inner_public_mini">
-                <img
-                  src="assets/images/mini_pic.png"
-                  alt="Image"
-                  className="_public_mini_img"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+
+        {stories.map((story) => (
+          <StoryCard key={story.id} story={story} />
+        ))}
       </div>
     </div>
   );
