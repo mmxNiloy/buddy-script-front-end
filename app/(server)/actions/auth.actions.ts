@@ -13,6 +13,7 @@ export async function login({ email, password }: TLoginDto) {
     });
 
     if (error) {
+      console.log("Login error", error);
       return ActionResponseFactory.error(error.message);
     }
 
