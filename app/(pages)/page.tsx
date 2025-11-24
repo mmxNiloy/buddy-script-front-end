@@ -1,4 +1,6 @@
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { logout } from "../(server)/actions/auth.actions";
 
 export default function Home() {
   return (
@@ -60,6 +62,8 @@ export default function Home() {
           </a>
         </div>
       </main>
+
+      <Button onClick={logout}>Logout</Button>
     </div>
   );
 }
