@@ -5,11 +5,15 @@ export const CreatePostValidator = z.object({
   content: z.string().nonempty({
     error: "Content is required",
   }),
-  image: z.file().mime("image/*").optional(),
-  privacy: z.enum(["public", "private"]).optional().default("public"),
+  image: z.file().mime(["image/webp", "image/jpeg", "image/png"]).optional(),
+  privacy: z.enum(["PUBLIC", "PRIVATE"]).optional().default("PUBLIC"),
 });
 
 export type TCreatePostValidator = z.infer<typeof CreatePostValidator>;
+
+export type TCreatePostInternalDto = Omit<TCreatePostValidator, "image"> & {
+  image?: string | ArrayBuffer | null;
+};
 
 export type TUserMetadata = {
   id: string;

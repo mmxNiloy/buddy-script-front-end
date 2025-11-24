@@ -1,4 +1,7 @@
-import React, { useRef } from "react";
+"use client";
+
+import React, { useContext, useRef } from "react";
+import { CreatePostFormContext } from "../create-post-form-context";
 
 type Props = {
   size?: "default" | "sm";
@@ -6,11 +9,16 @@ type Props = {
 
 export default function ImagePickerAction({ size = "default" }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { setImage } = useContext(CreatePostFormContext);
 
   const handleClick = () => {
-    if (inputRef.current) {
-      inputRef.current.click();
-    }
+    inputRef.current?.click();
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImage(file);
   };
 
   return (
@@ -39,8 +47,13 @@ export default function ImagePickerAction({ size = "default" }: Props) {
         {size === "default" && <span>Photo</span>}
       </button>
 
-      {/* Image Input */}
-      <input type="file" accept="image/*" hidden ref={inputRef} />
+      <input
+        type="file"
+        accept="image/webp, image/jpeg, image/png"
+        hidden
+        ref={inputRef}
+        onChange={handleFileChange}
+      />
     </div>
   );
 }

@@ -2,4 +2,10 @@
 
 import { createContext } from "react";
 
-export const CreatePostFormContext = createContext({});
+type ContextProps = {
+  setImage: (file: File) => void;
+};
+
+export const CreatePostFormContext = createContext<ContextProps>({
+  setImage: () => {},
+});

@@ -40,7 +40,7 @@ export async function updateSession(request: NextRequest) {
 
   // Allow access to login, registration and auth pages
   // Disallow feed page for unauthenticated users
-  const whitelistPrefix = ["/login", "/registration"];
+  const whitelistPrefix = ["/login", "/registration", "/logout"];
 
   if (
     !user &&

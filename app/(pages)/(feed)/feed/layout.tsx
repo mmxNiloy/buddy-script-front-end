@@ -1,8 +1,11 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import ThemeSwitch from "./components/theme-switch";
 import Navbar from "./components/navigation/navbar";
 import Script from "next/script";
 import MobileBottomNavigation from "./components/navigation/mobile-bottom-navigation";
+import { cn } from "@/lib/utils";
 
 type Props = {
   children: React.ReactNode;
@@ -15,9 +18,16 @@ export default function FeedPageLayout({
   panelLeft,
   panelRight,
 }: Props) {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
   return (
-    <div className="_layout _layout_main_wrapper">
-      <ThemeSwitch />
+    <div
+      className={cn(
+        "_layout _layout_main_wrapper",
+        isDarkMode && "_dark_wrapper"
+      )}
+    >
+      <ThemeSwitch onSwitch={() => setIsDarkMode((oldVal) => !oldVal)} />
 
       <div className="_main_layout">
         <Navbar />

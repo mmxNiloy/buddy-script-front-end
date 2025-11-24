@@ -1,9 +1,20 @@
+"use client";
+
 import React from "react";
 
-export default function ThemeSwitch() {
+type Props = {
+  onSwitch: () => void;
+};
+
+export default function ThemeSwitch({ onSwitch }: Props) {
   return (
     <div className="_layout_mode_swithing_btn">
-      <button type="button" className="_layout_swithing_btn_link">
+      <button
+        onClick={onSwitch}
+        id="theme-toggle-btn"
+        type="button"
+        className="_layout_swithing_btn_link"
+      >
         <div className="_layout_swithing_btn">
           <div className="_layout_swithing_btn_round"></div>
         </div>

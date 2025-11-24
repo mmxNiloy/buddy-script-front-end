@@ -8,7 +8,6 @@ import PostFeed from "./components/main/post/post-feed";
 - Contains all the posts
 - Show posts here
 - Allow create post at the top
-- Note to self: Implement required features here
 */
 export default function FeedPage() {
   return (
