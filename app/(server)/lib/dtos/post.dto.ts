@@ -42,6 +42,12 @@ export type TCommentMetadata = {
   };
 };
 
+export const CreateCommentValidator = z.object({
+  content: z.string().nonempty("Please enter a comment"),
+});
+
+export type TCreateCommentDto = z.infer<typeof CreateCommentValidator>;
+
 export type TCommentDto = {
   id: string;
   content: string;
@@ -91,3 +97,5 @@ export type TCreatePostDto = {
 
 export type TReactionPaginatedResponseDto =
   TPaginatedResponseBase<TReactionDto>;
+
+export type TCommentPaginatedResponseDto = TPaginatedResponseBase<TCommentDto>;

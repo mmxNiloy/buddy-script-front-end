@@ -1,11 +1,11 @@
 import React from "react";
-import PostCommentSection from "./post-comment-section";
+import { PostCommentSection } from "./post-comments";
 import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import TimeAgo from "timeago-react";
 import { PostHeader } from "./post-header";
 import { PostSummary } from "./post-summary";
 import { PostActions } from "./post-actions";
-import PostCommentForm from "./post-comment-form";
+import PostCommentForm from "./post-comments/post-comment-form";
 
 type PostContainerProps = {
   post: TPostDto;
@@ -36,14 +36,13 @@ export default function PostContainer({ post }: PostContainerProps) {
       <PostSummary post={post} />
 
       {/* Contains the buttons for reaction, comment, and share
-        TODO: Implement reactions
         TODO: Implement focus on comment input 
          */}
       <PostActions post={post} />
 
-      <PostCommentForm />
+      <PostCommentForm postId={post.id} />
 
-      <PostCommentSection postId={post.id} />
+      <PostCommentSection post={post} />
     </div>
   );
 }

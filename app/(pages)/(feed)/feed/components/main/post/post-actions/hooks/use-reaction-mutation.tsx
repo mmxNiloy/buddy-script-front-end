@@ -66,10 +66,6 @@ export function useReactionMutation(postId: string) {
     },
     onSettled: () => {
       queryClient.invalidateQueries({
-        queryKey: ["posts"],
-      });
-
-      queryClient.invalidateQueries({
         queryKey: ["myReaction", postId],
       });
     },

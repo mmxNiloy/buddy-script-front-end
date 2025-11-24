@@ -1,10 +1,10 @@
-import { PostService } from "./services";
-import { ReactionService } from "./services/reaction.service";
+import { PostService, ReactionService, CommentService } from "./services";
 
 export default class ApiProvider {
   // Services
   private postService: PostService;
   private reactionService: ReactionService;
+  private commentService: CommentService;
 
   private static instance: ApiProvider;
 
@@ -23,8 +23,13 @@ export default class ApiProvider {
     return this.reactionService;
   }
 
+  getCommentService() {
+    return this.commentService;
+  }
+
   constructor() {
     this.postService = new PostService();
     this.reactionService = new ReactionService();
+    this.commentService = new CommentService();
   }
 }

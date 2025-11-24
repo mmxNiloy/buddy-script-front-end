@@ -1,4 +1,4 @@
 import PostContainer from "./post-container";
-import PostCommentSection from "./post-comment-section";
+import { PostCommentSection } from "./post-comments";
 
 export { PostContainer, PostCommentSection };

@@ -1,6 +1,7 @@
 import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React from "react";
 import ReactionButton from "./reaction-button";
+import Link from "next/link";
 
 type Props = {
   post: TPostDto;
@@ -13,7 +14,11 @@ export default function PostActions({ post }: Props) {
         postId={post.id}
         reactionType={post.metadata.reactions.myReaction}
       />
-      <button className="_feed_inner_timeline_reaction_comment _feed_reaction">
+      <Link
+        href={`#post-comment-input-${post.id}`}
+        passHref
+        className="_feed_inner_timeline_reaction_comment _feed_reaction"
+      >
         <span className="_feed_inner_timeline_reaction_link">
           <svg
             className="_reaction_svg"
@@ -36,7 +41,7 @@ export default function PostActions({ post }: Props) {
           </svg>
           Comment
         </span>
-      </button>
+      </Link>
       <button className="_feed_inner_timeline_reaction_share _feed_reaction">
         <span className="_feed_inner_timeline_reaction_link">
           <svg

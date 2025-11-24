@@ -2,6 +2,7 @@ import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React from "react";
 import TimeAgo from "timeago-react";
 import PostHeaderMenu from "./post-header-menu";
+import Image from "next/image";
 
 type Props = {
   post: TPostDto;
@@ -12,7 +13,9 @@ export default function PostHeader({ post }: Props) {
     <div className="_feed_inner_timeline_post_top">
       <div className="_feed_inner_timeline_post_box">
         <div className="_feed_inner_timeline_post_box_image">
-          <img
+          <Image
+            width={32}
+            height={32}
             src={post.metadata.user.avatarUrl ?? "assets/images/post_img.png"}
             alt=""
             className="_post_img"

@@ -17,12 +17,10 @@ export default function ReactionTabList({ postId, initialData = [] }: Props) {
   const {
     data,
     isLoading,
-    error,
     fetchNextPage,
     hasNextPage,
     isFetching,
     isFetchingNextPage,
-    status,
   } = useReactions({ initialData, postId });
 
   const allReactions = useMemo(

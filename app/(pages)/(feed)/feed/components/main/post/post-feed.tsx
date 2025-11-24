@@ -3,6 +3,8 @@
 import React from "react";
 import { usePosts } from "../../../hooks/use-posts";
 import PostContainer from "./post-container";
+import { Button } from "@/components/ui/button";
+import PostContainerSkeleton from "./post-container-skeleton";
 
 export default function PostFeed() {
   const {
@@ -15,10 +17,13 @@ export default function PostFeed() {
     status,
   } = usePosts();
 
-  // TODO: Add a loading UI
   // TODO: Add error UI
   return status === "pending" ? (
-    <p>Loading...</p>
+    <>
+      {Array.from({ length: 10 }, (_, idx) => idx).map((idx) => (
+        <PostContainerSkeleton key={`post-container-skeleton-${idx}`} />
+      ))}
+    </>
   ) : status === "error" ? (
     <p>Error: {error.message}</p>
   ) : (
@@ -30,8 +35,10 @@ export default function PostFeed() {
           ))}
         </React.Fragment>
       ))}
-      <div>
-        <button
+      <div className="w-full flex items-center justify-center">
+        <Button
+          className="cursor-pointer hover:underline"
+          variant="link"
           onClick={() => fetchNextPage()}
           disabled={!hasNextPage || isFetching}
         >
@@ -40,9 +47,9 @@ export default function PostFeed() {
             : hasNextPage
             ? "Load More"
             : "Nothing more to load"}
-        </button>
+        </Button>
       </div>
-      <div>{isFetching && !isFetchingNextPage ? "Fetching..." : null}</div>
+      {/* <div>{isFetching && !isFetchingNextPage ? "Fetching..." : null}</div> */}
     </>
   );
 }
