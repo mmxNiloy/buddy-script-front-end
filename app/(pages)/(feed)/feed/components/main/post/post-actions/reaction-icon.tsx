@@ -11,7 +11,7 @@ export default function ReactionIcon({ reactionType }: Props) {
     <Image
       height={20}
       width={20}
-      src={`/assets/icons/${reactionType}.svg`}
+      src={`/assets/icons/${reactionType.toLowerCase()}.svg`}
       alt={`${reactionType} reaction icon`}
     />
   );
