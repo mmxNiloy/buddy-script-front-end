@@ -3,12 +3,14 @@ import Link from "next/link";
 import React from "react";
 import TimeAgo from "timeago-react";
 import CommentReplyForm from "./comment-reply-form";
+import CommentReplySection from "./comment-reply-section";
 
 type Props = {
   comment: TCommentDto;
+  isTerminal?: boolean
 };
 
-export default function CommentContainer({ comment }: Props) {
+export default function CommentContainer({ comment, isTerminal }: Props) {
   return (
     <div className="_comment_main">
       <div className="_comment_image">
@@ -96,9 +98,11 @@ export default function CommentContainer({ comment }: Props) {
             </div>
           </div>
         </div>
-
+        {!isTerminal && 
         <CommentReplyForm commentId={comment.id} />
+        }
         {/* Reply list here */}
+        <CommentReplySection isTerminal comment={comment} />
       </div>
     </div>
   );

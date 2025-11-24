@@ -11,8 +11,6 @@ type Props = {
   post: TPostDto;
 };
 
-// TODO: Dynamically load comments
-// TODO: Post comment
 // TODO: Implement comment reactions
 export default function PostCommentSection({ post }: Props) {
   const {

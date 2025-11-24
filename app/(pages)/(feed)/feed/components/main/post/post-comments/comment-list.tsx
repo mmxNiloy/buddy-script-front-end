@@ -4,13 +4,14 @@ import CommentContainer from "./comment-container";
 
 type Props = {
   comments: TCommentDto[];
+  isTerminal?: boolean;
 };
 
-export default function CommentList({ comments }: Props) {
+export default function CommentList({ comments, isTerminal }: Props) {
   return (
     <div className="flex flex-col gap-2">
       {comments.map((comment) => (
-        <CommentContainer key={comment.id} comment={comment} />
+        <CommentContainer isTerminal={isTerminal} key={comment.id} comment={comment} />
       ))}
     </div>
   );
