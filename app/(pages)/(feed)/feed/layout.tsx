@@ -45,8 +45,8 @@ export default function FeedPageLayout({
         <MobileBottomNavigation />
       </div>
 
-      <Script src="assets/js/custom.js"></Script>
-      <Script src="assets/js/notification.js"></Script>
+      <Script src="/assets/js/custom.js"></Script>
+      <Script src="/assets/js/notification.js"></Script>
     </div>
   );
 }

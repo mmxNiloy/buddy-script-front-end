@@ -3,6 +3,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { User2 } from "lucide-react";
 import React from "react";
 
 export default function NavProfileDropdown() {
@@ -40,7 +41,7 @@ export default function NavProfileDropdown() {
           <div className="_nav_profile_dropdown_info">
             <div className="_nav_profile_dropdown_image">
               <img
-                src="assets/images/profile.png"
+                src="/assets/images/profile.png"
                 alt="Image"
                 className="_nav_drop_img"
               />
@@ -54,6 +55,31 @@ export default function NavProfileDropdown() {
           </div>
           <hr />
           <ul className="_nav_dropdown_list">
+            <li className="_nav_dropdown_list_item">
+              <a href="/feed/my" className="_nav_dropdown_link">
+                <div className="_nav_drop_info flex items-center">
+                  <span>
+                    <User2 width="18" height="19" className="text-blue-500" />
+                  </span>
+                  My Posts
+                </div>
+                <button type="submit" className="_nav_drop_btn_link">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="6"
+                    height="10"
+                    fill="none"
+                    viewBox="0 0 6 10"
+                  >
+                    <path
+                      fill="#112032"
+                      d="M5 5l.354.354L5.707 5l-.353-.354L5 5zM1.354 9.354l4-4-.708-.708-4 4 .708.708zm4-4.708l-4-4-.708.708 4 4 .708-.708z"
+                      opacity=".5"
+                    />
+                  </svg>
+                </button>
+              </a>
+            </li>
             <li className="_nav_dropdown_list_item">
               <a href="#0" className="_nav_dropdown_link">
                 <div className="_nav_drop_info flex items-center">

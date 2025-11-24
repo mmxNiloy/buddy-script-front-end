@@ -6,7 +6,11 @@ import PostContainer from "./post-container";
 import { Button } from "@/components/ui/button";
 import PostContainerSkeleton from "./post-container-skeleton";
 
-export default function PostFeed() {
+type Props = {
+  shouldFetchMyPosts?: boolean;
+};
+
+export default function PostFeed({ shouldFetchMyPosts = false }: Props) {
   const {
     data,
     error,
@@ -15,7 +19,7 @@ export default function PostFeed() {
     isFetching,
     isFetchingNextPage,
     status,
-  } = usePosts();
+  } = usePosts(shouldFetchMyPosts);
 
   // TODO: Add error UI
   return status === "pending" ? (

@@ -27,6 +27,23 @@ export async function getPosts(page?: number, pageSize?: number) {
   return buildEmptyPaginationResponse<TPostDto>();
 }
 
+export async function getMyPosts(page?: number, pageSize?: number) {
+  page = page || 0;
+  pageSize = pageSize || 10;
+
+  const authToken = await getAccessToken();
+
+  const results = await apiInstance
+    .getPostService()
+    .getMyPosts({ page, pageSize }, authToken);
+
+  if (results.ok) {
+    return results.payload;
+  }
+
+  return buildEmptyPaginationResponse<TPostDto>();
+}
+
 export async function createPost(data: TCreatePostValidator) {
   const authToken = await getAccessToken();
 

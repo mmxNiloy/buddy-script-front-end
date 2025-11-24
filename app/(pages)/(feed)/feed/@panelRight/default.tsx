@@ -25,7 +25,7 @@ export default function PanelRightSlot() {
                 <div className="_right_inner_area_info_box_image">
                   <a href="profile.html">
                     <img
-                      src="assets/images/Avatar.png"
+                      src="/assets/images/Avatar.png"
                       alt="Image"
                       className="_ppl_img"
                     />
@@ -99,7 +99,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people1.png"
+                        src="/assets/images/people1.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -126,7 +126,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people2.png"
+                        src="/assets/images/people2.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -169,7 +169,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people3.png"
+                        src="/assets/images/people3.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -212,7 +212,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people1.png"
+                        src="/assets/images/people1.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -239,7 +239,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people2.png"
+                        src="/assets/images/people2.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -282,7 +282,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people3.png"
+                        src="/assets/images/people3.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -325,7 +325,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people3.png"
+                        src="/assets/images/people3.png"
                         alt=""
                         className="_box_ppl_img"
                       />
@@ -368,7 +368,7 @@ export default function PanelRightSlot() {
                   <div className="_feed_right_inner_area_card_ppl_image">
                     <a href="profile.html">
                       <img
-                        src="assets/images/people1.png"
+                        src="/assets/images/people1.png"
                         alt=""
                         className="_box_ppl_img"
                       />

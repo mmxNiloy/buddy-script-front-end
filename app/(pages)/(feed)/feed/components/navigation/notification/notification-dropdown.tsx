@@ -15,7 +15,7 @@ type Notification = {
 
 const mockNotifications: Notification[] = [
   {
-    userAvatarUrl: "assets/images/profile-1.png",
+    userAvatarUrl: "/assets/images/profile-1.png",
     notificationText: (
       <>
         <span className="_notify_txt_link">Steve Jobs</span>
@@ -25,7 +25,7 @@ const mockNotifications: Notification[] = [
     time: "42 miniutes ago",
   },
   {
-    userAvatarUrl: "assets/images/friend-req.png",
+    userAvatarUrl: "/assets/images/friend-req.png",
     notificationText: (
       <>
         An admin changed the name of the group

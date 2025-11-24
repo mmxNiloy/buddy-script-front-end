@@ -35,7 +35,7 @@ export default function StoryContainerDesktop() {
           <div className="_feed_inner_profile_story _b_radious6 ">
             <div className="_feed_inner_profile_story_image">
               <img
-                src="assets/images/card_ppl1.png"
+                src="/assets/images/card_ppl1.png"
                 alt="Image"
                 className="_profile_story_img"
               />

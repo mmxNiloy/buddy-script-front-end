@@ -27,15 +27,19 @@ export function usePostMutation() {
       await queryClient.cancelQueries({ queryKey: ["posts"] });
 
       const previousPosts = queryClient.getQueryData(["posts"]);
+      const privacy =
+        data.privacy === "PUBLIC" ? PostPrivacy.PUBLIC : PostPrivacy.PRIVATE;
+
+      // No optimistic update for private posts
+      if (privacy === PostPrivacy.PRIVATE) {
+        return { previousPosts };
+      }
 
       let imageUrl: string | undefined = undefined;
 
       if (data.image) {
         imageUrl = URL.createObjectURL(data.image);
       }
-
-      const privacy =
-        data.privacy === "PUBLIC" ? PostPrivacy.PUBLIC : PostPrivacy.PRIVATE;
 
       const newPost: TPostDto = {
         id: Date.now().toString(),

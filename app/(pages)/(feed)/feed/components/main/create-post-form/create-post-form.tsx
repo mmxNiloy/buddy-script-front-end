@@ -87,7 +87,7 @@ export default function CreatePostForm() {
           <div className="_feed_inner_text_area_box">
             <div className="_feed_inner_text_area_box_image">
               <img
-                src="assets/images/txt_img.png"
+                src="/assets/images/txt_img.png"
                 alt="Image"
                 className="_txt_img"
               />

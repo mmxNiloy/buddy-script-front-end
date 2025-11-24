@@ -48,7 +48,7 @@ export default function LoginForm() {
           <div className="_social_login_left">
             <div className="_social_login_left_image">
               <img
-                src="assets/images/login.png"
+                src="/assets/images/login.png"
                 alt="Image"
                 className="_left_img"
               />
@@ -59,7 +59,7 @@ export default function LoginForm() {
           <div className="_social_login_content">
             <div className="_social_login_left_logo _mar_b28">
               <img
-                src="assets/images/logo.svg"
+                src="/assets/images/logo.svg"
                 alt="Image"
                 className="_left_logo"
               />
@@ -73,7 +73,7 @@ export default function LoginForm() {
               className="_social_login_content_btn _mar_b40"
             >
               <img
-                src="assets/images/google.svg"
+                src="/assets/images/google.svg"
                 alt="Image"
                 className="_google_img"
               />{" "}

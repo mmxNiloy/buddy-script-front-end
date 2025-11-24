@@ -9,7 +9,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story">
                 <img
-                  src="assets/images/mobile_story_img.png"
+                  src="/assets/images/mobile_story_img.png"
                   alt="Image"
                   className="_card_story_img"
                 />
@@ -39,7 +39,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story_active">
                 <img
-                  src="assets/images/mobile_story_img1.png"
+                  src="/assets/images/mobile_story_img1.png"
                   alt="Image"
                   className="_card_story_img1"
                 />
@@ -51,7 +51,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story_inactive">
                 <img
-                  src="assets/images/mobile_story_img2.png"
+                  src="/assets/images/mobile_story_img2.png"
                   alt="Image"
                   className="_card_story_img1"
                 />
@@ -64,7 +64,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story_active">
                 <img
-                  src="assets/images/mobile_story_img1.png"
+                  src="/assets/images/mobile_story_img1.png"
                   alt="Image"
                   className="_card_story_img1"
                 />
@@ -76,7 +76,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story_inactive">
                 <img
-                  src="assets/images/mobile_story_img2.png"
+                  src="/assets/images/mobile_story_img2.png"
                   alt="Image"
                   className="_card_story_img1"
                 />
@@ -89,7 +89,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story_active">
                 <img
-                  src="assets/images/mobile_story_img1.png"
+                  src="/assets/images/mobile_story_img1.png"
                   alt="Image"
                   className="_card_story_img1"
                 />
@@ -102,7 +102,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story">
                 <img
-                  src="assets/images/mobile_story_img.png"
+                  src="/assets/images/mobile_story_img.png"
                   alt="Image"
                   className="_card_story_img"
                 />
@@ -114,7 +114,7 @@ export default function StoryContainerMobile() {
             <a href="#0" className="_feed_inner_ppl_card_area_link">
               <div className="_feed_inner_ppl_card_area_story_active">
                 <img
-                  src="assets/images/mobile_story_img1.png"
+                  src="/assets/images/mobile_story_img1.png"
                   alt="Image"
                   className="_card_story_img1"
                 />

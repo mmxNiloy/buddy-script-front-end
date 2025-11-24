@@ -46,7 +46,7 @@ export default function PostCommentForm({ postId }: Props) {
             <div className="_feed_inner_comment_box_content">
               <div className="_feed_inner_comment_box_content_image">
                 <img
-                  src="assets/images/comment_img.png"
+                  src="/assets/images/comment_img.png"
                   alt=""
                   className="_comment_img"
                 />

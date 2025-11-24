@@ -190,7 +190,7 @@ export default function PanelLeftSlot() {
                 <div className="_left_inner_area_suggest_info_image">
                   <a href="profile.html">
                     <img
-                      src="assets/images/people1.png"
+                      src="/assets/images/people1.png"
                       alt="Image"
                       className="_info_img"
                     />
@@ -219,7 +219,7 @@ export default function PanelLeftSlot() {
                 <div className="_left_inner_area_suggest_info_image">
                   <a href="profile.html">
                     <img
-                      src="assets/images/people2.png"
+                      src="/assets/images/people2.png"
                       alt="Image"
                       className="_info_img1"
                     />
@@ -248,7 +248,7 @@ export default function PanelLeftSlot() {
                 <div className="_left_inner_area_suggest_info_image">
                   <a href="profile.html">
                     <img
-                      src="assets/images/people3.png"
+                      src="/assets/images/people3.png"
                       alt="Image"
                       className="_info_img1"
                     />
@@ -293,7 +293,7 @@ export default function PanelLeftSlot() {
               >
                 <div className="_left_inner_event_card_iamge">
                   <img
-                    src="assets/images/feed_event1.png"
+                    src="/assets/images/feed_event1.png"
                     alt="Image"
                     className="_card_img"
                   />
@@ -334,7 +334,7 @@ export default function PanelLeftSlot() {
               >
                 <div className="_left_inner_event_card_iamge">
                   <img
-                    src="assets/images/feed_event1.png"
+                    src="/assets/images/feed_event1.png"
                     alt="Image"
                     className="_card_img"
                   />

@@ -12,7 +12,7 @@ export default function MobileNavMenu() {
                   <div className="_header_mobile_menu_logo">
                     <a href="/feed" className="_mobile_logo_link">
                       <img
-                        src="assets/images/logo.svg"
+                        src="/assets/images/logo.svg"
                         alt="Image"
                         className="_nav_logo"
                       />

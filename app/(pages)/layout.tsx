@@ -32,7 +32,7 @@ export default function RootLayout({
       <body className={`${poppins.variable} antialiased`}>
         <Providers>{children}</Providers>
         <Toaster />
-        <Script src="assets/js/bootstrap.bundle.min.js"></Script>
+        <Script src="/assets/js/bootstrap.bundle.min.js"></Script>
       </body>
     </html>
   );

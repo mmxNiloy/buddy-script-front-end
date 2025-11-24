@@ -9,7 +9,7 @@ export default function DesktopNavMenu() {
         <div className="_logo_wrap">
           <a className="navbar-brand" href="/feed">
             <img
-              src="assets/images/logo.svg"
+              src="/assets/images/logo.svg"
               alt="Image"
               className="_nav_logo"
             />
@@ -136,7 +136,7 @@ export default function DesktopNavMenu() {
           <div className="_header_nav_profile">
             <div className="_header_nav_profile_image">
               <img
-                src="assets/images/profile.png"
+                src="/assets/images/profile.png"
                 alt="Image"
                 className="_nav_profile_img"
               />

@@ -16,7 +16,7 @@ export default function PostHeader({ post }: Props) {
           <Image
             width={32}
             height={32}
-            src={post.metadata.user.avatarUrl ?? "assets/images/post_img.png"}
+            src={post.metadata.user.avatarUrl ?? "/assets/images/post_img.png"}
             alt=""
             className="_post_img"
           />

@@ -59,10 +59,10 @@ export default function RegistrationForm() {
         <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12">
           <div className="_social_registration_right">
             <div className="_social_registration_right_image">
-              <img src="assets/images/registration.png" alt="Image" />
+              <img src="/assets/images/registration.png" alt="Image" />
             </div>
             <div className="_social_registration_right_image_dark">
-              <img src="assets/images/registration1.png" alt="Image" />
+              <img src="/assets/images/registration1.png" alt="Image" />
             </div>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function RegistrationForm() {
           <div className="_social_registration_content">
             <div className="_social_registration_right_logo _mar_b28">
               <img
-                src="assets/images/logo.svg"
+                src="/assets/images/logo.svg"
                 alt="Image"
                 className="_right_logo"
               />
@@ -86,7 +86,7 @@ export default function RegistrationForm() {
               className="_social_registration_content_btn _mar_b40"
             >
               <img
-                src="assets/images/google.svg"
+                src="/assets/images/google.svg"
                 alt="Image"
                 className="_google_img"
               />{" "}
