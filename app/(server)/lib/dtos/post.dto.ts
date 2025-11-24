@@ -1,4 +1,5 @@
 import z from "zod";
+import { TPaginatedResponseBase, TPaginationBase } from "./pagination.dto";
 
 export const CreatePostValidator = z.object({
   content: z.string().nonempty({
@@ -80,37 +81,13 @@ export type TPostActionResponse = {
   limit: number;
 };
 
-export type TPostPaginatedResponseDto = {
-  content: TPostDto[];
-  empty: boolean;
-  first: boolean;
-  last: boolean;
-  number: number;
-  numberOfElements: number;
-  pageable: {
-    offset: number;
-    pageNumber: number;
-    pageSize: number;
-    paged: boolean;
-    sort: {
-      empty: boolean;
-      sorted: boolean;
-      unsorted: boolean;
-    };
-    unpaged: boolean;
-  };
-  size: number;
-  sort: {
-    empty: boolean;
-    sorted: boolean;
-    unsorted: boolean;
-  };
-  totalElements: number;
-  totalPages: number;
-};
+export type TPostPaginatedResponseDto = TPaginatedResponseBase<TPostDto>;
 
 export type TCreatePostDto = {
   content: string;
   imageUrl?: string;
   privacy?: PostPrivacy;
 };
+
+export type TReactionPaginatedResponseDto =
+  TPaginatedResponseBase<TReactionDto>;

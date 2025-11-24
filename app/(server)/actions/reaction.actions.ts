@@ -1,7 +1,27 @@
 "use server";
 
 import { apiInstance, getAccessToken } from "../lib";
+import { buildEmptyPaginationResponse } from "../lib/dtos/pagination.dto";
 import { TReactionDto } from "../lib/dtos/post.dto";
+
+export async function getReactionsOfAPost(
+  postId: string,
+  page?: number,
+  pageSize?: number
+) {
+  page = page || 0;
+  pageSize = pageSize || 20;
+
+  const authToken = await getAccessToken();
+
+  const results = await apiInstance
+    .getReactionService()
+    .getReactionsOfAPost(postId, authToken, { page, pageSize });
+
+  if (results.ok) return results.payload;
+
+  return buildEmptyPaginationResponse<TReactionDto>();
+}
 
 export async function getMyReactionOfAPost(
   postId: string

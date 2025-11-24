@@ -36,11 +36,11 @@ export default function ReactionButton({ postId }: Props) {
   });
 
   const handleReactionChange = (reaction: TReactionType) => {
-    setOpen(false);
     mutate({
       postId,
       reactionType: reaction,
     });
+    setOpen(false);
   };
 
   return (
@@ -51,7 +51,7 @@ export default function ReactionButton({ postId }: Props) {
             "_feed_inner_timeline_reaction_emoji _feed_reaction",
             isSuccess && myReaction && "_feed_reaction_active"
           )}
-          onClick={() => handleReactionChange("LIKE")}
+          onClick={() => handleReactionChange(myReaction?.type || "LIKE")}
         >
           <span className="_feed_inner_timeline_reaction_link">
             {/* Default Icon for no reaction */}

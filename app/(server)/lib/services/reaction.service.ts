@@ -1,7 +1,29 @@
-import { TReactionDto } from "../dtos/post.dto";
+import { TReactionDto, TReactionPaginatedResponseDto } from "../dtos/post.dto";
+import { PaginationProps } from "../types";
 import BaseService from "./base.service";
 
 export class ReactionService extends BaseService {
+  async getReactionsOfAPost(
+    postId: string,
+    authToken: string,
+    { page, pageSize }: PaginationProps
+  ) {
+    return await this.request<TReactionPaginatedResponseDto>({
+      endpoint: `reaction/post/${postId}`,
+      params: new URLSearchParams({
+        page: page.toString(),
+        pageSize: pageSize.toString(),
+      }),
+      options: {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      },
+    });
+  }
+
   async getMyReactionOfAPost(postId: string, authToken: string) {
     return await this.request<TReactionDto>({
       endpoint: `reaction/my/post/${postId}`,

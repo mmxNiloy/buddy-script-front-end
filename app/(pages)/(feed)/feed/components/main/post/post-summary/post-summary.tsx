@@ -2,6 +2,8 @@
 
 import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React, { useMemo } from "react";
+import PostReactionDialog from "./post-reactions-dialog";
+import Image from "next/image";
 
 type Props = {
   post: TPostDto;
@@ -25,23 +27,31 @@ export default function PostSummary({ post }: Props) {
       Show remaining reactions count upto 9
       Show a plus sign if remaining reactions are greater than 9
        */}
-      <div className="_feed_inner_timeline_total_reacts_image">
-        {post.metadata.reactions.recentReactions.map((reaction, idx) => (
-          <img
-            key={reaction.id}
-            src={reaction.author.avatarUrl ?? "/assets/images/avatar.png"}
-            alt="Image"
-            className={idx === 0 ? "_react_img1" : "_react_img"}
-          />
-        ))}
+      <PostReactionDialog
+        initialData={post.metadata.reactions}
+        postId={post.id}
+        asChild
+      >
+        <div className="_feed_inner_timeline_total_reacts_image">
+          {post.metadata.reactions.recentReactions.map((reaction, idx) => (
+            <Image
+              key={reaction.id}
+              src={reaction.author.avatarUrl ?? "/assets/images/avatar.png"}
+              alt="Image"
+              height={32}
+              width={32}
+              className={idx === 0 ? "_react_img1" : "_react_img"}
+            />
+          ))}
 
-        {totalReactions > 5 && (
-          <p className="_feed_inner_timeline_total_reacts_para">
-            {clampedReactions}
-            {totalReactions > 14 && "+"}
-          </p>
-        )}
-      </div>
+          {totalReactions > 5 && (
+            <p className="_feed_inner_timeline_total_reacts_para">
+              {clampedReactions}
+              {totalReactions > 14 && "+"}
+            </p>
+          )}
+        </div>
+      </PostReactionDialog>
       <div className="_feed_inner_timeline_total_reacts_txt">
         <p className="_feed_inner_timeline_total_reacts_para1">
           <a href="#0">
