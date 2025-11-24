@@ -21,6 +21,10 @@ export default function ReactionList({ reactions, isLoading, isError }: Props) {
       </>
     );
 
+  if (reactions.length < 1) {
+    return <div className="text-sm text-gray-500">No reactions yet</div>;
+  }
+
   return (
     <>
       {reactions.map((reaction) => (

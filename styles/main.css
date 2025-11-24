@@ -6012,6 +6012,10 @@
 ._comment_reply_list li {
   margin: 0 2px;
 }
+._comment_liked {
+  color: var(--color5) !important;
+}
+
 ._comment_reply_list li span {
   color: var(--color6);
   font-size: 14px;
