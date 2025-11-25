@@ -4,20 +4,35 @@ import { TPostDto } from "@/app/(server)/lib/dtos/post.dto";
 import React, { useMemo } from "react";
 import PostReactionDialog from "./post-reactions-dialog";
 import Image from "next/image";
+import { useReactions } from "./hooks/use-reactions";
 
 type Props = {
   post: TPostDto;
 };
 
 export default function PostSummary({ post }: Props) {
+  const { data: reactions, isFetching } = useReactions({
+    postId: post.id,
+    initialData: post.metadata.reactions.recentReactions,
+  });
+
   const totalReactions = useMemo(
-    () => post.metadata.reactions.total,
-    [post.metadata.reactions.total]
+    () => reactions?.pages[0].totalElements,
+    [reactions?.pages]
   );
 
   const clampedReactions = useMemo(
     () => Math.min(9, totalReactions - 5),
     [totalReactions]
+  );
+
+  const previewReactions = useMemo(
+    () =>
+      reactions?.pages
+        .map((group) => group.content)
+        .flat()
+        .splice(0, 5),
+    [reactions?.pages]
   );
 
   return (
@@ -33,7 +48,7 @@ export default function PostSummary({ post }: Props) {
         asChild
       >
         <div className="_feed_inner_timeline_total_reacts_image">
-          {post.metadata.reactions.recentReactions.map((reaction, idx) => (
+          {previewReactions.map((reaction, idx) => (
             <Image
               key={reaction.id}
               src={reaction.author.avatarUrl ?? "/assets/images/avatar.png"}
